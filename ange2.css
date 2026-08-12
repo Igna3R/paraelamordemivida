@@ -1,0 +1,415 @@
+.heart-wrapper{
+
+    position:relative;
+
+    width:320px;
+    height:320px;
+    z-index:15;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    margin:0 auto;
+
+    animation:
+        heartbeat 1.8s infinite,
+        floating 6s ease-in-out infinite;
+
+}
+
+.heart-svg{
+
+width:100%;
+
+display:block;
+
+filter:drop-shadow(0 0 25px rgba(255,70,120,.7));
+
+}
+
+.hero{
+
+    position:relative;
+
+    width:100%;
+    height:100vh;
+
+    overflow:hidden;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:
+    linear-gradient(
+        135deg,
+        #3b0012,
+        #6d001f,
+        #92002e,
+        #cf1d5a,
+        #ff5f97
+    );
+
+    background-size:400% 400%;
+
+    animation:fondo 15s ease infinite;
+
+}
+
+.heart-text{
+
+position:absolute;
+
+top:50%;
+
+left:50%;
+
+transform:translate(-50%,-50%);
+
+text-align:center;
+
+color:white;
+
+text-shadow:
+0 0 12px rgba(255,255,255,.8),
+0 5px 12px rgba(0,0,0,.4);
+
+pointer-events:none;
+
+}
+
+.heart-text h1{
+
+margin:0;
+
+font-size:34px;
+
+font-family:cursive;
+
+}
+
+.heart-text h2{
+
+margin-top:8px;
+
+font-size:24px;
+
+font-weight:normal;
+
+}
+
+@keyframes fondo{
+
+0%{
+
+background-position:0% 50%;
+
+}
+
+50%{
+
+background-position:100% 50%;
+
+}
+
+100%{
+
+background-position:0% 50%;
+
+}
+
+}
+
+.background-blur{
+
+position:absolute;
+
+width:900px;
+height:900px;
+
+border-radius:50%;
+
+background:
+
+radial-gradient(
+
+circle,
+
+rgba(255,120,170,.25),
+
+transparent 70%
+
+);
+
+filter:blur(70px);
+
+animation:blurMove 8s ease-in-out infinite;
+
+}
+
+@keyframes blurMove{
+
+0%{
+
+transform:translate(-100px,-80px);
+
+}
+
+50%{
+
+transform:translate(120px,50px);
+
+}
+
+100%{
+
+transform:translate(-100px,-80px);
+
+}
+
+}
+
+.particles{
+
+position:absolute;
+
+width:100%;
+height:100%;
+
+overflow:hidden;
+
+pointer-events:none;
+
+}
+
+.particles span{
+
+position:absolute;
+
+font-size:32px;
+
+animation:floatEmoji linear infinite;
+
+opacity:.9;
+
+}
+
+.particles span:nth-child(1){left:8%;animation-duration:13s;}
+.particles span:nth-child(2){left:18%;animation-duration:16s;}
+.particles span:nth-child(3){left:28%;animation-duration:14s;}
+.particles span:nth-child(4){left:40%;animation-duration:18s;}
+.particles span:nth-child(5){left:55%;animation-duration:15s;}
+.particles span:nth-child(6){left:67%;animation-duration:17s;}
+.particles span:nth-child(7){left:78%;animation-duration:12s;}
+.particles span:nth-child(8){left:90%;animation-duration:19s;}
+.particles span:nth-child(9){left:12%;animation-duration:20s;}
+.particles span:nth-child(10){left:33%;animation-duration:14s;}
+.particles span:nth-child(11){left:52%;animation-duration:16s;}
+.particles span:nth-child(12){left:74%;animation-duration:18s;}
+
+@keyframes floatEmoji{
+
+0%{
+
+transform:
+
+translateY(110vh)
+
+rotate(0deg);
+
+opacity:0;
+
+}
+
+15%{
+
+opacity:1;
+
+}
+
+100%{
+
+transform:
+
+translateY(-150px)
+
+rotate(360deg);
+
+opacity:0;
+
+}
+
+}
+
+.loveButton{
+
+margin-top:70px;
+
+padding:18px 42px;
+
+font-size:22px;
+
+font-weight:bold;
+
+color:white;
+
+border:none;
+
+border-radius:60px;
+
+cursor:pointer;
+
+background:
+
+linear-gradient(
+45deg,
+#ff2f63,
+#ff79a7
+);
+
+box-shadow:
+
+0 0 30px rgba(255,80,140,.6);
+
+transition:.4s;
+
+z-index:20;
+
+}
+
+.loveButton:hover{
+
+transform:
+
+translateY(-6px)
+
+scale(1.08);
+
+box-shadow:
+
+0 0 45px rgba(255,130,180,.9);
+
+}
+
+@keyframes heartbeat{
+
+0%{
+
+transform:scale(1);
+
+}
+
+15%{
+
+transform:scale(1.08);
+
+}
+
+30%{
+
+transform:scale(.96);
+
+}
+
+45%{
+
+transform:scale(1.12);
+
+}
+
+100%{
+
+transform:scale(1);
+
+}
+
+}
+
+@keyframes floating{
+
+0%{
+
+translate:0 0;
+
+}
+
+50%{
+
+translate:0 -15px;
+
+}
+
+100%{
+
+translate:0 0;
+
+}
+
+}
+
+.heart-wrapper::before{
+
+content:"";
+
+position:absolute;
+
+left:50%;
+
+top:50%;
+
+transform:translate(-50%,-50%);
+
+width:360px;
+
+height:360px;
+
+border-radius:50%;
+
+background:radial-gradient(
+
+circle,
+
+rgba(255,100,170,.35),
+
+transparent 70%
+
+);
+
+animation:pulseGlow 2.5s infinite;
+
+z-index:-1;
+
+}
+
+@keyframes pulseGlow{
+
+0%{
+
+transform:translate(-50%,-50%) scale(.9);
+
+opacity:.4;
+
+}
+
+50%{
+
+transform:translate(-50%,-50%) scale(1.2);
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translate(-50%,-50%) scale(.9);
+
+opacity:.4;
+
+}
+
+}
